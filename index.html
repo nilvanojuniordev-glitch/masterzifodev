@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Oliveira Tech — Desarrollo Web y Soporte Informático</title>
+  <meta name="description" content="Desarrollo web, e‑commerce, mantenimiento de hardware y software, redes, y ciberseguridad en España. Soluciones profesionales para empresas y autónomos.">
+  
+  <style>
+    /* Standalone tech theme — no external CDNs */
+    :root{
+      --bg:#0a0a0a; --panel:#0f1115; --text:#e5e7eb; --muted:#9ca3af;
+      --border:rgba(255,255,255,.08); --cyan:#67e8f9; --cyan2:#22d3ee;
+      --glow:0 0 30px rgba(52,208,255,.45);
+    }
+    *{box-sizing:border-box} html,body{margin:0;padding:0}
+    html{scroll-behavior: smooth;}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;background:var(--bg);color:var(--text);line-height:1.5; font-size: 16px;}
+    body.mobile-nav-open { overflow: hidden; }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:0 16px}
+    .neon{text-shadow:0 0 10px rgba(52,208,255,.65),0 0 30px rgba(52,208,255,.35)}
+    .accent{color:var(--cyan)}
+    
+    /* Preloader */
+    .preloader{position:fixed;inset:0;display:grid;place-items:center;background:#0a0a0a;z-index:80;transition:opacity .6s ease, visibility .6s ease}
+    .preloader.hidden{opacity:0;visibility:hidden}
+    .preloader-inner{display:flex;flex-direction:column;align-items:center;gap:16px}
+    .preloader .logo{width:72px;height:72px;filter:drop-shadow(var(--glow))}
+    .bar{height:6px;width:260px;background:#1f2937;border-radius:999px;overflow:hidden}
+    .bar-fill{display:block;height:100%;width:33%;background:linear-gradient(90deg,var(--cyan2),var(--cyan));animation:load 1.4s ease-in-out infinite}
+    .loading-text{color:#9ca3af;text-transform:uppercase;letter-spacing:.3em;font-size:12px;margin-top:8px}
+    @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+
+    /* Nav */
+    .nav{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--border);backdrop-filter:blur(10px);background:rgba(10,10,10,.7)}
+    .nav-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:8px}
+    .logo-small{width:28px;height:28px}
+    .brand-lite{color:#d1d5db} .brand-cyan{color:var(--cyan)}
+    .nav-links{display:none;gap:16px;align-items:center}
+    @media (min-width: 900px) { .nav-links{display:flex;} }
+    .nav-links a{color:#d1d5db;font-size:14px;transition: color .2s ease;} .nav-links a:hover{color:#fff}
+
+    /* Mobile Nav & Hamburger */
+    .menu-toggle { display: block; background: none; border: none; padding: 0; cursor: pointer; z-index: 1001;}
+    @media (min-width: 900px) { .menu-toggle { display: none; } }
+    .menu-toggle .icon-bar { display: block; width: 24px; height: 2px; background-color: var(--text); margin: 5px 0; transition: all 0.3s ease; }
+    .mobile-nav { position: fixed; top: 0; right: -100%; width: 100%; height: 100%; background: var(--bg); z-index: 1000; transition: right 0.3s ease-in-out; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .mobile-nav.is-open { right: 0; }
+    .mobile-nav a { font-size: 24px; color: var(--text); padding: 15px 0; display: block; text-transform: uppercase; letter-spacing: 0.1em; }
+
+    /* Buttons */
+    .btn{display:inline-block;border:1px solid transparent;border-radius:12px;padding:10px 16px;font-weight:600;font-size:14px;transition: all .2s ease;}
+    .btn-primary{background:var(--cyan);color:#0b1220;box-shadow:var(--glow)}
+    .btn-primary:hover{filter:brightness(1.1);transform: translateY(-2px); box-shadow: 0 0 20px rgba(103, 232, 249, 0.7);}
+    .btn-primary:disabled { background: var(--muted); cursor: not-allowed; filter: none; transform: none; box-shadow: none;}
+    .btn-ghost{border:1px solid var(--border);background:#ffffff10;color:#e5e7eb}
+    .btn-ghost:hover{background:#ffffff15; border-color: #fff4;}
+    .btn-outline{border:1px solid rgba(34,211,238,.3);color:var(--cyan);background:rgba(34,211,238,.08)}
+    .btn-outline:hover{background:rgba(34,211,238,.15)}
+    .block{display:block;text-align:center}
+
+    /* Sections */
+    .section{position:relative;padding:60px 0}
+    @media (min-width: 900px) { .section{padding:80px 0} }
+    .section.alt{background:#0e0f13}
+    .section .kicker{font-size:11px;letter-spacing:.3em;color:rgba(103,232,249,.9);text-transform:uppercase}
+    .section h2{margin:8px 0 6px; font-size: 2rem;}
+    @media (min-width: 900px) { .section h2 {font-size: 2.5rem;} }
+    .section-head p{color:var(--muted)}
+
+    /* Hero */
+    .hero{overflow:hidden}
+    .hero h1 { font-size: 2.5rem; line-height: 1.2; }
+    @media (min-width: 900px) { .hero h1 { font-size: 3.5rem; } }
+    .hero-grid{display:grid;grid-template-columns:1fr;gap:24px; text-align: center;}
+    @media (min-width:900px){.hero-grid{grid-template-columns:1.1fr 1fr;align-items:center; text-align: left;}}
+    .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:#ffffff10;color:#d1d5db;padding:6px 10px;border-radius:999px;font-size:12px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:var(--glow)}
+    .buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px; justify-content: center;}
+    @media (min-width:900px){.buttons{justify-content: flex-start;}}
+    .tiny{font-size:12px;color:#9ca3af}
+    .ide{border-radius:20px;padding:16px;background:linear-gradient(135deg,rgba(56,189,248,.1),transparent);border:1px solid var(--border)}
+    .ide pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:12px;color:#cbd5e1;line-height:1.6}
+    .glass{backdrop-filter:blur(12px);background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--border);border-radius:20px}
+    .decor{position:absolute;width:110px;height:110px;border-radius:20px;border:1px solid rgba(103,232,249,.3);background:rgba(103,232,249,.1);backdrop-filter:blur(6px); display: none;}
+    @media (min-width: 900px) { .decor {display: block;} }
+    .decor-left{left:-20px;bottom:-20px;transform:rotate(12deg)}
+    .decor-right{right:-20px;top:-20px;transform:rotate(-12deg)}
+    .gridlines{position:absolute;inset:0;opacity:.15;background-image:linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px),linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px);background-size:32px 32px;pointer-events:none}
+
+
+    /* Cards / grids */
+    .cards{display:grid;grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));gap:16px;margin-top:24px}
+    .card{padding:20px;border:1px solid var(--border);border-radius:20px;background:#0c0e12; transition: all .3s ease;}
+    .card:hover{transform: translateY(-5px); border-color: rgba(103, 232, 249, .4);}
+    .card .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .card .chips span{border:1px solid var(--border);background:#ffffff10;border-radius:999px;padding:4px 8px;font-size:12px;color:#d1d5db}
+    .tag{font-size:11px;color:var(--cyan)}
+
+    /* Style for Project cards */
+    #proyectos .card h3 {
+        color: var(--cyan);
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+    #proyectos .card p {
+        font-size: 14px;
+        color: var(--muted);
+        min-height: 100px;
+    }
+    #proyectos .card p strong {
+        color: var(--text);
+    }
+
+    /* Gemini Diagnosis Tool */
+    #gemini-diagnostico { padding: 24px; margin-bottom: 40px; }
+    #gemini-diagnostico h3 { color: var(--cyan); margin-top: 0; }
+    #problema-descripcion { width: 100%; background: #0a0a0a; border: 1px solid var(--border); border-radius: 12px; color: var(--text); padding: 12px; font-family: inherit; font-size: 14px; resize: vertical; min-height: 80px; margin-bottom: 16px; }
+    #diagnostico-resultado { margin-top: 20px; padding: 16px; border-radius: 12px; background: #0c0e12; border: 1px solid var(--border); min-height: 100px; }
+    #diagnostico-resultado p, #diagnostico-resultado ul { margin: 0 0 10px 0; }
+    #diagnostico-resultado strong { color: var(--cyan); }
+    .loader { width: 20px; height: 20px; border: 2px solid var(--cyan); border-bottom-color: transparent; border-radius: 50%; display: inline-block; box-sizing: border-box; animation: rotation 1s linear infinite; }
+    @keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    /* Stack logos */
+    .logo-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(120px, 1fr));gap:16px;margin-top:20px}
+    .logo-item{padding:24px;text-align:center;color:#cbd5e1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;}
+    .logo-item svg { height: 40px; width: auto; fill: currentColor; }
+    .logo-item span { font-size: 12px; color: var(--muted); }
+
+
+    /* Calculator */
+    .calculator-grid{display:grid;grid-template-columns:1fr;gap:24px;margin-top:24px}
+    @media (min-width:900px){.calculator-grid{grid-template-columns:1.5fr 1fr;}}
+    .calculator-form .form-group{margin-bottom:20px;}
+    .calculator-form .form-group:last-child{margin-bottom: 0;}
+    .calculator-form label{display:block;font-size:14px;color:#d1d5db;margin-bottom:8px}
+    .calculator-form select, .calculator-form input[type="number"] {width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:#0a0a0a;color:#e5e7eb;}
+    .calculator-form select { -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2367e8f9' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center;}
+    .discount-notice { color: var(--cyan); font-size: 13px; font-weight: 600; text-align: center; margin-top: 12px; text-shadow: 0 0 8px rgba(103, 232, 249, 0.5); }
+    .price-display{padding:24px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+    .price-display p{margin:0;color:var(--muted)}
+    .price-display .price-amount{font-size:48px;font-weight:bold;color:var(--cyan);line-height:1.2;margin:10px 0; display: flex; align-items: center; gap: 10px;}
+    .price-display .old-price { text-decoration: line-through; color: var(--muted); font-size: 28px; opacity: 0.7; }
+    #service-notes { font-size: 12px; margin-top: 10px; color: var(--muted); }
+    #service-includes { list-style: none; padding: 0; margin: 15px 0 0 0; text-align: left; font-size: 13px; width: 100%;}
+    #service-includes li { margin-bottom: 8px; }
+    #service-includes li::before { content: '✓'; color: var(--cyan); margin-right: 8px; }
+
+    /* Process Section */
+    .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 40px; position: relative; }
+    .process-step { text-align: center; padding: 20px; }
+    .process-step .icon { font-size: 40px; color: var(--cyan); margin-bottom: 15px; }
+    .process-step h3 { margin: 0 0 10px 0; }
+    .process-step p { font-size: 14px; color: var(--muted); }
+
+    /* Packs Section */
+    .pack-card { text-align: center; }
+    .pack-card h3 { color: var(--cyan); }
+    .pack-card .price { font-size: 24px; font-weight: bold; margin: 10px 0; }
+    .pack-card ul { list-style: none; padding: 0; margin-bottom: 20px; }
+
+    /* FAQ Section */
+    .faq-container { max-width: 800px; margin: 24px auto 0 auto; }
+    .faq-item { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; background: #0c0e12; }
+    .faq-item summary { font-weight: 600; padding: 16px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .faq-item summary::after { content: '+'; font-size: 24px; color: var(--cyan); transition: transform 0.2s ease; }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-item div { padding: 0 16px 16px; color: var(--muted); }
+
+    /* Contact Section */
+    .contact-grid-bottom { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
+    @media (min-width: 900px) { .contact-grid-bottom { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+    .info-block { overflow-wrap: break-word; }
+    .info-block h3 { margin-top: 0; color: var(--cyan); }
+    .info-block ul { list-style: none; padding: 0; margin: 0 0 20px 0; font-size: 14px; }
+    .info-block li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px;}
+    .info-block li svg { width: 16px; height: 16px; fill: var(--cyan); flex-shrink: 0; }
+    .map-container { border-radius: 12px; overflow: hidden; margin-bottom: 20px; border: 1px solid var(--border); }
+    .map-container iframe { width: 100%; height: 200px; border: 0; }
+    .social-links { margin-bottom: 20px; }
+    .social-links a { display: inline-flex; align-items: center; gap: 8px; color: var(--cyan); margin-right: 15px;}
+    .social-links svg { width: 20px; height: 20px; fill: currentColor; }
+
+    .form label{display:block;font-size:12px;color:#d1d5db;margin-bottom:10px}
+    .form input, .form textarea, .form select {width:100%;margin-top:6px;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:#0a0a0a;color:#e5e7eb;}
+    .form select { -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2367e8f9' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center;}
+    .form button{margin-top:12px;width:100%}
+    .center{text-align:center}
+    .form-status { margin-top: 15px; padding: 10px; border-radius: 8px; font-size: 14px; text-align: center; display: none; }
+    .form-status.success { background-color: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.3); color: var(--cyan); display: block; }
+    .form-status.error { background-color: rgba(255, 82, 82, 0.1); border: 1px solid rgba(255, 82, 82, 0.3); color: #ff8a8a; display: block; }
+
+    /* Footer */
+    .footer{border-top:1px solid var(--border);padding:24px 0;background:#0a0a0a;color:#9ca3af}
+    .footer-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .logo-tiny{width:20px;height:20px;margin-right:6px;vertical-align:middle}
+    .footer a{color:#cbd5e1;transition: color .2s ease;} .footer a:hover{color:#fff}
+
+    /* Floating CTA */
+    .floating-cta, .floating-cta-instagram {
+        position:fixed;
+        right:16px;
+        border-radius:999px;
+        font-weight:700;
+        box-shadow:var(--glow);
+        transition: transform .3s ease;
+        z-index: 60;
+    }
+    .floating-cta:hover, .floating-cta-instagram:hover {
+        transform: scale(1.05);
+    }
+    .floating-cta { /* WhatsApp */
+        bottom:16px;
+        background:var(--cyan);
+        color:#061219;
+        padding:12px 16px;
+    }
+    .floating-cta-instagram { /* Instagram */
+        bottom: 80px; /* Position above WhatsApp */
+        background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%);
+        color: white;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .floating-cta-instagram svg {
+        width: 24px;
+        height: 24px;
+        fill: currentColor;
+    }
+
+    /* Strip */
+    .strip{padding: 24px 0; border-block:1px solid var(--border);background:#0e0f13}
+    .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+    .chip{border:1px solid var(--border);background:#ffffff10;border-radius:999px;padding:6px 10px;font-size:12px;color:#d1d5db}
+
+    /* Reveal on scroll */
+    .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+  </style>
+
+<!-- HOTFIX MÓVEL (idempotente) -->
+<style id="hotfix-mobile-olivtech">
+  :root{ --header-h: 64px; }
+  [id]{ scroll-margin-top: calc(var(--header-h) + 12px); }
+
+  html, body{ overflow-x: hidden; }
+  img, svg, canvas, video, iframe{ max-width: 100%; height: auto; }
+  .container{ max-width: 1200px; width: 100%; padding-inline: 16px; overflow-wrap: anywhere; }
+
+  @media (max-width: 899px){
+    .hero{ padding-top: calc(var(--header-h) + 10px) !important; }
+    .hero-grid{ gap: 16px !important; text-align: center; }
+    .buttons{ justify-content: center !important; }
+    .logo-small{ width: 24px; height: 24px; }
+  }
+
+  .ide{ overflow:auto; }
+  .ide pre{ white-space: pre-wrap; word-break: break-word; }
+
+  .mobile-nav{ padding-top: env(safe-area-inset-top); }
+  .calendly-inline-widget{ width: 100% !important; min-width: 0 !important; }
+
+  @media (max-width: 480px){
+    .floating-cta{ bottom: 14px; }
+    .floating-cta-instagram{ bottom: 72px; }
+  }
+
+  /* Safety: se algum CSS setou body invisível, garante visível */
+  body{ opacity: 1 !important; visibility: visible !important; }
+  #preloader.hidden{ display:none !important; opacity:0 !important; pointer-events:none !important; }
+</style>
+
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-inner">
+       <img src="data:image/svg+xml,%3Csvg viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='logoGradient' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2367E8F9'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='50' fill='url(%23logoGradient)'/%3E%3Cpath d='M62.5 25H37.5L25 50L37.5 75H62.5L75 50L62.5 25Z' fill='%230A0A0A'/%3E%3Cpath d='M50 37.5L37.5 50L50 62.5L62.5 50L50 37.5Z' fill='white'/%3E%3C/svg%3E" alt="Logo animado de Oliveira Tech" class="logo">
+      <div class="bar"><span class="bar-fill"></span></div>
+      <p class="loading-text">cargando…</p>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <header class="nav">
+    <div class="container nav-row">
+      <a href="#top" class="brand">
+        <img src="data:image/svg+xml,%3Csvg viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='logoGradient' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2367E8F9'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='50' fill='url(%23logoGradient)'/%3E%3Cpath d='M62.5 25H37.5L25 50L37.5 75H62.5L75 50L62.5 25Z' fill='%230A0A0A'/%3E%3Cpath d='M50 37.5L37.5 50L50 62.5L62.5 50L50 37.5Z' fill='white'/%3E%3C/svg%3E" alt="Logo de Oliveira Tech" class="logo-small">
+        <span><b class="brand-lite">Oliveira</b><b class="brand-cyan">Tech</b></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#calculadora">Presupuesto</a>
+        <a href="#proyectos">Casos</a>
+        <a href="#contacto" class="btn btn-outline">Contacto</a>
+      </nav>
+      <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Abrir menú">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav">
+      <a href="#servicios">Servicios</a>
+      <a href="#calculadora">Presupuesto</a>
+      <a href="#proyectos">Casos</a>
+      <a href="#contacto">Contacto</a>
+  </div>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="section hero">
+      <div class="gridlines"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="pill"><span class="dot"></span>Disponible en toda España</div>
+          <h1>Soluciones informáticas <span class="accent">integrales</span>: del hardware al código.</h1>
+          <p>Diseño web, e‑commerce, mantenimiento de equipos, redes, ciberseguridad y automatización. Equipo técnico con mentalidad de producto y velocidad de startup.</p>
+          <div class="buttons">
+            <a href="#contacto" class="btn btn-primary">Agendar Consulta</a>
+            <a href="#proyectos" class="btn btn-ghost">Ver Casos</a>
+          </div>
+          <p class="tiny">Tiempo medio de respuesta: 30‑90 min | SLA opcional 24/7</p>
+        </div>
+        <div class="hero-card reveal">
+          <div class="glass ide">
+<pre><code>const cliente = 'empresas y autónomos';
+const servicios = ['web','tienda','hardware','mantenimiento','redes','seguridad'];
+const SLA = '24/7 opcional';
+deploy('olivtech.es', { cdn:true, https:true, ci:true });</code></pre>
+          </div>
+          <div class="decor decor-left"></div>
+          <div class="decor decor-right"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Badges -->
+    <section class="section strip">
+      <div class="container badges">
+        <span class="chip">WordPress/Headless</span>
+        <span class="chip">Shopify/Stripe</span>
+        <span class="chip">React/Next.js</span>
+        <span class="chip">Mantenimiento PC/Mac</span>
+        <span class="chip">Redes y Wi‑Fi</span>
+        <span class="chip">Ciberseguridad</span>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="servicios" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">¿Qué hacemos?</span>
+          <h2 class="neon">Servicios informáticos <span class="accent">de punta a punta</span></h2>
+          <p>Paquetes flexibles según tu necesidad y urgencia.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <h3>Sitios web ultra rápidos</h3>
+            <p>Landing pages y webs corporativas con SEO técnico, accesibilidad y métricas web vitales en verde.</p>
+            <div class="chips"><span>Next.js / React</span><span>Headless CMS</span><span>SEO + Analytics</span></div>
+          </article>
+          <article class="card reveal">
+            <h3>Tiendas online (Shopify)</h3>
+            <p>Montaje, migración, pagos y logística; performance y CRO para vender más.</p>
+            <div class="chips"><span>Shopify / Stripe</span><span>Theme a medida</span><span>Automatizaciones</span></div>
+          </article>
+           <article class="card reveal">
+            <h3>Mantenimiento Hardware</h3>
+            <p>Reparación y mejora de PCs/portátiles, montaje a medida, cambio de componentes (SSD, RAM) y solución de errores.</p>
+            <div class="chips"><span>Diagnóstico</span><span>Componentes</span><span>Optimización</span></div>
+          </article>
+          <article class="card reveal">
+            <h3>Soporte y mantenimiento</h3>
+            <p>Actualizaciones de software, parches, monitorización, copias y recuperación ante desastres.</p>
+            <div class="chips"><span>SLA 24/7</span><span>Monitoreo</span><span>Backups</span></div>
+          </article>
+          <article class="card reveal">
+            <h3>Redes y sistemas</h3>
+            <p>Wi‑Fi, NAS, VPS, e‑mail profesional, dominios y certificados de seguridad (SSL).</p>
+            <div class="chips"><span>Firewall</span><span>Cloud/NAS</span><span>Correo/SSL</span></div>
+          </article>
+          <article class="card reveal">
+            <h3>Eliminación de Virus y Malware</h3>
+            <p>Limpieza profunda de virus, spyware y malware. Devolvemos la velocidad y seguridad a tu equipo protegiendo tus datos.</p>
+            <div class="chips"><span>Limpieza Virus</span><span>Anti-Spyware</span><span>Prevención</span></div>
+          </article>
+          <article class="card reveal">
+            <h3>Recuperación de Datos</h3>
+            <p>Rescate de archivos borrados accidentalmente de discos duros, SSD, USB o tarjetas de memoria. Alta tasa de éxito.</p>
+            <div class="chips"><span>Discos Duros/SSD</span><span>USB/Tarjetas SD</span><span>Restauración</span></div>
+          </article>
+          <article class="card reveal">
+            <h3>Certificado Digital y Firma</h3>
+            <p>Instalación y configuración del certificado digital para trámites con la administración (AEAT, Seguridad Social).</p>
+            <div class="chips"><span>FNMT/Cl@ve</span><span>Gestiones Online</span><span>Soporte</span></div>
+          </article>
+          <article class="card reveal">
+            <h3>Automatización y no‑code</h3>
+            <p>Bots, integraciones y flujos con APIs, Airtable/Notion, Make/Zapier.</p>
+            <div class="chips"><span>APIs</span><span>RPA ligero</span><span>Dashboards</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Price Calculator -->
+    <section id="calculadora" class="section alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Precios</span>
+          <h2 class="neon">Calcula tu Presupuesto al Instante</h2>
+          <p>Selecciona una categoría y un servicio para obtener una estimación precisa y ver todo lo que incluye.</p>
+        </div>
+
+        <!-- Gemini Diagnosis Tool -->
+        <div id="gemini-diagnostico" class="glass reveal">
+            <h3>¿No sabes qué necesitas? Describe tu problema</h3>
+            <textarea id="problema-descripcion" placeholder="Ej: Mi portátil va muy lento y se calienta mucho desde que instalé un programa..."></textarea>
+            <button id="analizar-btn" class="btn btn-primary">✨ Analizar Problema</button>
+            <div id="diagnostico-resultado" style="display: none;"></div>
+        </div>
+
+
+        <div class="calculator-grid">
+          <div id="price-calculator" class="calculator-form glass reveal">
+            <div class="form-group">
+              <label for="service-category">1. Elige una categoría</label>
+              <select id="service-category"></select>
+            </div>
+            <div class="form-group">
+              <label for="service-type">2. Elige el servicio específico</label>
+              <select id="service-type"></select>
+              <div id="discount-notice" class="discount-notice" style="display: none;"></div>
+            </div>
+             <div class="form-group" id="quantity-group" style="display: none;">
+                <label for="service-quantity">3. Cantidad</label>
+                <input type="number" id="service-quantity" value="1" min="1" max="10">
+            </div>
+          </div>
+          <div class="price-display glass reveal">
+            <p id="price-label">Precio orientativo</p>
+            <div id="price-result" class="price-amount">€--</div>
+            <ul id="service-includes"></ul>
+            <p id="service-notes" class="tiny">Selecciona un servicio</p>
+            <a id="solicitar-btn" href="#contacto" class="btn btn-primary block" style="margin-top: 20px;">Solicitar Presupuesto Formal</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Nuestro Proceso -->
+    <section id="proceso" class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="kicker">Cómo Trabajamos</span>
+                <h2 class="neon">Nuestro Proceso Simplificado</h2>
+                <p>Te guiamos en cada paso para asegurar resultados transparentes y eficaces.</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-step reveal">
+                    <div class="icon">1</div>
+                    <h3>Contacto y Análisis</h3>
+                    <p>Nos cuentas tu necesidad. Analizamos tu caso para entender el objetivo y los requisitos técnicos.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="icon">2</div>
+                    <h3>Propuesta y Presupuesto</h3>
+                    <p>Recibes una propuesta clara y un presupuesto detallado sin sorpresas. Total transparencia.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="icon">3</div>
+                    <h3>Ejecución y Desarrollo</h3>
+                    <p>Manos a la obra. Implementamos la solución manteniendo una comunicación constante contigo.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="icon">4</div>
+                    <h3>Entrega y Soporte</h3>
+                    <p>Entregamos el proyecto finalizado y te ofrecemos el soporte necesario para que todo funcione a la perfección.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Packs Section -->
+    <section id="packs" class="section alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Ofertas</span>
+          <h2 class="neon">Packs de Servicios <span class="accent">Destacados</span></h2>
+          <p>Soluciones combinadas para tus necesidades más comunes a un precio optimizado.</p>
+        </div>
+        <div class="cards">
+          <article class="card pack-card reveal">
+            <h3>Pack Puesta a Punto PC</h3>
+            <p class="price">desde 99€</p>
+            <ul>
+              <li>✓ Limpieza interna completa</li>
+              <li>✓ Cambio de pasta térmica</li>
+              <li>✓ Optimización de sistema</li>
+            </ul>
+            <a href="#contacto" class="btn btn-outline block">Lo quiero</a>
+          </article>
+          <article class="card pack-card reveal">
+            <h3>Pack Seguridad Esencial</h3>
+            <p class="price">desde 149€</p>
+            <ul>
+              <li>✓ Análisis de seguridad</li>
+              <li>✓ Instalación Antivirus Pro</li>
+              <li>✓ Configuración de 2FA</li>
+            </ul>
+            <a href="#contacto" class="btn btn-outline block">Lo quiero</a>
+          </article>
+          <article class="card pack-card reveal">
+            <h3>Pack Negocio Online</h3>
+            <p class="price">Consultar</p>
+             <ul>
+              <li>✓ Web Corporativa (Landing)</li>
+              <li>✓ SEO Local Inicial</li>
+              <li>✓ Optimización Google Business</li>
+            </ul>
+            <a href="#contacto" class="btn btn-outline block">Lo quiero</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cases -->
+    <section id="proyectos" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Casos reales</span>
+          <h2 class="neon">Resultados que se <span class="accent">notan</span></h2>
+          <p>Métricas que importan: velocidad, estabilidad, ventas.</p>
+        </div>
+        <div class="cards">
+            <article class="card reveal">
+                <span class="tag">E‑commerce</span>
+                <h3>Moda Urbana — +<span class="counter" data-goal="38">0</span>% en Ventas</h3>
+                <p><strong>Desafío:</strong> Una tienda online con un checkout lento y altas tasas de abandono de carrito.<br><strong>Solución:</strong> Migración a Shopify, optimización de imágenes y simplificación del proceso de pago. El resultado fue una web más rápida y un aumento directo en las ventas.</p>
+                <div class="chips"><span>Shopify</span><span>Perfomance</span><span>+38% Ventas</span></div>
+            </article>
+            <article class="card reveal">
+                <span class="tag">Web Corporativa</span>
+                <h3>Consultora — +<span class="counter" data-goal="140">0</span>% Tráfico</h3>
+                <p><strong>Desafío:</strong> Una web anticuada que no generaba tráfico orgánico.<br><strong>Solución:</strong> Reconstrucción completa con Next.js, enfocada en SEO técnico y accesibilidad (AA). Se implementó un blog para posicionar como expertos.</p>
+                <div class="chips"><span>Next.js</span><span>SEO Técnico</span><span>+140% Tráfico</span></div>
+            </article>
+            <article class="card reveal">
+                <span class="tag">Automatización</span>
+                <h3>Agencia — <span class="counter" data-goal="8">0</span>h/sem recuperadas</h3>
+                <p><strong>Desafío:</strong> El equipo perdía horas en tareas manuales y reportes repetitivos.<br><strong>Solución:</strong> Creación de flujos automatizados con Zapier y un dashboard en tiempo real, liberando al equipo para tareas de mayor valor.</p>
+                <div class="chips"><span>Zapier/Make</span><span>Dashboards</span><span>-8h/sem</span></div>
+            </article>
+            <article class="card reveal">
+                <span class="tag">Hardware</span>
+                <h3>Estudio de Diseño — Render 3x Rápido</h3>
+                <p><strong>Desafío:</strong> Los ordenadores de los diseñadores se bloqueaban al trabajar con archivos pesados.<br><strong>Solución:</strong> Upgrade estratégico de componentes (NVMe, RAM) y optimización del S.O. para software de diseño.</p>
+                <div class="chips"><span>Upgrade Hardware</span><span>Optimización</span><span>Render <span class="counter" data-goal="3">0</span>x Rápido</span></div>
+            </article>
+             <article class="card reveal">
+                <span class="tag">Marketing Digital</span>
+                <h3>Restaurante — +<span class="counter" data-goal="200">0</span>% Visibilidad</h3>
+                <p><strong>Desafío:</strong> Un perfil de Google Business desactualizado con fotos de baja calidad, perdiendo clientes frente a la competencia.<br><strong>Solución:</strong> Sesión fotográfica profesional, optimización del perfil y estrategia de gestión de reseñas.</p>
+                <div class="chips"><span>SEO Local</span><span>Google Business</span><span>+200% Visibilidad</span></div>
+          </article>
+           <article class="card reveal">
+                <span class="tag">Consultoría</span>
+                <h3>Empresa Local — <span class="counter" data-goal="20">0</span>% Ahorro</h3>
+                <p><strong>Desafío:</strong> Falta de dirección clara en la infraestructura tecnológica y gastos recurrentes innecesarios.<br><strong>Solución:</strong> Auditoría completa y plan estratégico para alinear la tecnología con los objetivos de negocio y reducir costes.</p>
+                <div class="chips"><span>Auditoría TI</span><span>Roadmap</span><span>-20% Costes</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Stack Section -->
+    <section id="stack" class="section alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Tecnología</span>
+          <h2 class="neon">Stack moderno <span class="accent">de producción</span></h2>
+          <p>Herramientas maduras y rápidas para minimizar riesgo y maximizar ROI.</p>
+        </div>
+        <div class="logo-grid">
+            <div class="logo-item glass reveal">
+                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2.93-11.07c-.39-.39-1.02-.39-1.41 0-.39.39-.39 1.02 0 1.41l1.58 1.58c.19.19.45.29.71.29s.52-.1.71-.29l1.58-1.58c.39-.39.39-1.02 0-1.41-.39-.39-1.02-.39-1.41 0l-1.58 1.58-1.58-1.58zm5.86 0c-.39-.39-1.02-.39-1.41 0-.39.39-.39 1.02 0 1.41l1.58 1.58c.19.19.45.29.71.29s.52-.1.71-.29l1.58-1.58c.39-.39.39-1.02 0-1.41-.39-.39-1.02-.39-1.41 0l-1.58 1.58-1.58-1.58zm-2.93 5.86c-.39.39-1.02.39-1.41 0-.39-.39-.39-1.02 0-1.41l1.58-1.58c.19-.19.45-.29.71-.29s.52.1.71.29l1.58 1.58c.39.39.39 1.02 0 1.41-.39.39-1.02.39-1.41 0l-1.58-1.58-1.58 1.58z"/></svg>
+                <span>React</span>
+            </div>
+            <div class="logo-item glass reveal">
+                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-4.06-8.06L12 7.88l4.06 4.06-4.06 4.06-4.06-4.06z"/></svg>
+                <span>Next.js</span>
+            </div>
+            <div class="logo-item glass reveal">
+                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM8.4 12c0-2.03 1.5-3.7 3.6-3.7 1.93 0 3.15 1.08 3.42 2.52h-1.68c-.18-.6-.68-1.12-1.74-1.12-1.1 0-1.88.8-1.88 2.3s.78 2.3 1.88 2.3c1.06 0 1.56-.52 1.74-1.12h1.68c-.27 1.44-1.49 2.52-3.42 2.52-2.1 0-3.6-1.67-3.6-3.7zm-3.6-3.7c-2.1 0-3.6 1.67-3.6 3.7s1.5 3.7 3.6 3.7c1.93 0 3.15-1.08 3.42-2.52H6.54c-.18-.6-.68-1.12-1.74-1.12-1.1 0-1.88.8-1.88 2.3s.78 2.3 1.88 2.3c1.06 0 1.56-.52 1.74-1.12h1.68c-.27 1.44-1.49 2.52-3.42 2.52-2.1 0-3.6-1.67-3.6-3.7z"/></svg>
+                <span>Tailwind CSS</span>
+            </div>
+             <div class="logo-item glass reveal">
+                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.002 2.001a9.993 9.993 0 0 0-9.99 9.99c0 5.514 4.478 9.99 9.99 9.99a9.993 9.993 0 0 0 9.99-9.99c0-5.514-4.478-9.99-9.99-9.99zm0 1.817c4.512 0 8.174 3.66 8.174 8.173 0 4.512-3.662 8.173-8.174 8.173-4.512 0-8.173-3.66-8.173-8.173 0-4.513 3.661-8.173 8.173-8.173zm.04 2.766a1.146 1.146 0 0 0-1.146 1.145c0 .633.513 1.145 1.146 1.145a1.146 1.146 0 0 0 1.145-1.145c0-.632-.512-1.145-1.145-1.145zm0 3.32c-.633 0-1.146.513-1.146 1.146 0 .633.513 1.145 1.146 1.145.632 0 1.145-.512 1.145-1.145 0-.633-.513-1.146-1.145-1.146zm-3.654 1.253a1.146 1.146 0 0 0-1.145 1.145c0 .633.512 1.146 1.145 1.146a1.146 1.146 0 0 0 1.146-1.146c0-.632-.513-1.145-1.146-1.145zm7.308 0a1.146 1.146 0 0 0-1.145 1.145c0 .633.512 1.146 1.145 1.146a1.146 1.146 0 0 0 1.146-1.146c0-.632-.513-1.145-1.146-1.145z"/></svg>
+                <span>Shopify</span>
+            </div>
+            <div class="logo-item glass reveal">
+                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.03 7.29a.99.99 0 0 0-.96-.75h-2.3a.99.99 0 0 0-.96.75l-1.39 5.42-1.39-5.42a.99.99 0 0 0-.96-.75H8.71a.99.99 0 0 0-.96.75L4.97 16.71a.99.99 0 0 0 .96.75h2.3a.99.99 0 0 0 .96-.75l1.39-5.42 1.39 5.42a.99.99 0 0 0 .96.75h2.3a.99.99 0 0 0 .96-.75L19.03 7.29z"/></svg>
+                <span>Vercel</span>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">¿Dudas?</span>
+          <h2 class="neon">Preguntas <span class="accent">Frecuentes</span></h2>
+          <p>Resolvemos tus dudas más comunes para que tengas toda la información a mano.</p>
+        </div>
+        <div class="faq-container reveal">
+          <details class="faq-item">
+            <summary>¿Ofrecéis servicio de urgencia?</summary>
+            <div>
+              <p>Sí, ofrecemos un servicio de urgencias con respuesta prioritaria bajo un acuerdo de nivel de servicio (SLA). Este servicio está disponible 24/7 para clientes con contrato de mantenimiento o se puede solicitar puntualmente con una tarifa especial.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué áreas geográficas cubrís para servicios presenciales?</summary>
+            <div>
+              <p>Nuestra base está en la Comunidad Valenciana, donde ofrecemos servicio presencial completo. Para el resto de España, la mayoría de nuestros servicios de software, web, consultoría y ciberseguridad se realizan de forma remota con la misma eficacia y cercanía.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>¿El IVA está incluido en los precios de la calculadora?</summary>
+            <div>
+              <p>Los precios mostrados en la calculadora son orientativos y no incluyen el IVA. El presupuesto formal que te enviemos detallará todos los costes, impuestos incluidos, de forma totalmente transparente.</p>
+            </div>
+          </details>
+           <details class="faq-item">
+            <summary>¿Qué necesitáis para empezar con mi proyecto web?</summary>
+            <div>
+              <p>Para empezar, necesitamos tener una reunión inicial para entender tus objetivos. Es útil si ya tienes una idea de la estructura, los textos y las imágenes que quieres usar, pero si no, te ayudamos a definir todo el contenido y el enfoque estratégico.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Opiniones</span>
+          <h2 class="neon">Clientes que <span class="accent">repiten</span></h2>
+          <p>Trabajo serio, entregas a tiempo y soporte cercano.</p>
+        </div>
+        <div class="cards">
+          <blockquote class="card reveal">
+            <p>“Migraron nuestra tienda y en dos semanas mejoró la velocidad y el checkout. Comunicación clara y rápida.”</p>
+            <footer>— Laura (Valencia)</footer>
+          </blockquote>
+          <blockquote class="card reveal">
+            <p>“Nos resolvieron un incidente de seguridad sin parar la operación. Ahora seguimos con mantenimiento.”</p>
+            <footer>— Javier (Madrid)</footer>
+          </blockquote>
+          <blockquote class="card reveal">
+            <p>“La web corporativa quedó ligera, accesible y fácil de editar. Buen equipo, cero humo.”</p>
+            <footer>— Marta (Barcelona)</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contacto" class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="kicker">Hablemos</span>
+                <h2 class="neon">Agenda un Meeting <span class="accent">Gratuito</span></h2>
+                <p>Elige una fecha y hora que te venga bien para un meeting gratuito de 15 minutos, sin coste ni compromiso.</p>
+            </div>
+    
+            <div class="glass reveal" style="padding: 0; overflow: hidden; border-radius: 20px; margin: 24px auto 0 auto; max-width: 1000px;">
+                <div class="calendly-inline-widget" data-url="https://calendly.com/nilvanojunio-developer/30min" style="min-width:320px;height:700px;"></div>
+            </div>
+    
+            <div class="section-head reveal" style="margin-top: 80px; text-align: center;">
+                 <h2 class="neon">O si lo prefieres...</h2>
+                 <p>Envíanos un mensaje o llámanos directamente.</p>
+            </div>
+    
+            <div class="contact-grid-bottom">
+                <form id="contact-form" class="glass form reveal" action="https://formspree.io/f/PON_AQUI_TU_ENDPOINT" method="POST">
+                    <label>Nombre<input type="text" name="name" placeholder="Tu nombre" required></label>
+                    <label>E‑mail<input type="email" name="email" placeholder="nilvanojuniores@gmail.com" required></label>
+                    <label for="service_type_contact">Tipo de Servicio
+                        <select id="service_type_contact" name="service_type">
+                            <option>Consulta General</option>
+                        </select>
+                    </label>
+                    <label>Mensaje<textarea id="mensaje-contacto" rows="5" name="mensaje" placeholder="Cuéntanos brevemente lo que necesitas"></textarea></label>
+                    <button class="btn btn-primary">Enviar Mensaje</button>
+                    <p id="form-status" class="form-status"></p>
+                </form>
+
+                <div class="info-block glass reveal" style="padding: 24px;">
+                    <h3>Información de Contacto</h3>
+                    <ul>
+                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span>Servicio presencial en Comunidad Valenciana</span></li>
+                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg><span>Lunes a Viernes: 9:00 - 18:00</span></li>
+                    </ul>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d197485.4912953235!2d-0.552932971842856!3d39.40791336440266!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd604f4cf0efb06f%3A0x400fa9936300360!2sValencia%2C%2C%20España!5e0!3m2!1ses!2ses!4v1678886474123!5m2!1ses!2ses" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                     <div class="social-links">
+                        <a href="tel:+34631486052" class="btn btn-outline block">Llamar Ahora</a>
+                        <a href="#" target="_blank" style="margin-top: 15px; display: block; text-align: center;">
+                            <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+                            Ver perfil de LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+  </main>
+
+  <a href="https://wa.me/34631486052" target="_blank" class="floating-cta">Hablemos por WhatsApp</a>
+  <a href="https://www.instagram.com/masteerzifo.dev/" target="_blank" class="floating-cta-instagram" aria-label="Síguenos en Instagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.689-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z"/>
+      </svg>
+  </a>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <div class="footer-left">
+        <img src="data:image/svg+xml,%3Csvg viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='logoGradient' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2367E8F9'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='50' fill='url(%23logoGradient)'/%3E%3Cpath d='M62.5 25H37.5L25 50L37.5 75H62.5L75 50L62.5 25Z' fill='%230A0A0A'/%3E%3Cpath d='M50 37.5L37.5 50L50 62.5L62.5 50L50 37.5Z' fill='white'/%3E%3C/svg%3E" class="logo-tiny" alt="Logo miniatura de Oliveira Tech">
+        <span>© <span id="year"></span> Oliveira Tech</span>
+      </div>
+      <div class="footer-links">
+        <a href="#">Privacidad</a>
+        <a href="#">Cookies</a>
+        <a href="#">Términos</a>
+      </div>
+    </div>
+  </footer>
+  
+  <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  <script>
+    // --- Datos de Servicios ---
+    const servicesData = {
+        "Impresoras": [
+            { "servicio": "Instalación/configuración de impresora USB/Wi‑Fi (1 PC)", "precio": 40, "obs": "Incluye actualización de firmware si es necesario", "incluye": ["Instalación de drivers oficiales", "Configuración en 1 PC", "Página de prueba"], "quantifiable": true },
+            { "servicio": "Configurar impresión en red/compartida (hasta 3 PC)", "precio": 55, "obs": "Incluye configuración de escáner a carpeta", "incluye": ["Visibilidad en red local", "Permisos de usuario", "Configuración en 3 PCs"] },
+            { "servicio": "Scan‑to‑email (SMTP) / Escáner a carpeta de red", "precio": 60, "obs": "Requiere datos del servidor de correo", "incluye": ["Configuración de SMTP", "Creación de libreta de direcciones", "Prueba de envío"] },
+            { "servicio": "Solución de atascos / Limpieza de rodillos", "precio": 45, "obs": "Limpieza de piezas accesibles", "incluye": ["Extracción segura del papel", "Limpieza de rodillos de arrastre", "Test de alimentación"] },
+            { "servicio": "Diagnóstico de calidad de impresión", "precio": 50, "obs": "Rayas, manchas, colores incorrectos", "incluye": ["Verificación de cartuchos/tóner", "Limpieza de cabezales de impresión", "Calibración de colores"] },
+            { "servicio": "Solución de errores de software/drivers", "precio": 55, "obs": "Impresora offline, cola de impresión atascada", "incluye": ["Reinstalación de drivers", "Limpieza de la cola de impresión", "Verificación de conectividad"] },
+            { "servicio": "Mantenimiento preventivo completo", "precio": 75, "obs": "Limpieza interna, lubricación de piezas", "incluye": ["Limpieza interna completa", "Lubricación de piezas móviles", "Informe de estado y recomendaciones"] }
+        ],
+        "Hardware": [
+            { "servicio": "Diagnóstico y presupuesto avanzado", "precio": 40, "obs": "Se descuenta del precio final de la reparación", "incluye": ["Testeo completo de componentes", "Identificación de la causa raíz", "Informe detallado con soluciones"] },
+            { "servicio": "Montaje de PC (con componentes del cliente)", "precio": 100, "obs": "Incluye S.O. (sin licencia), drivers y test de estrés", "incluye": ["Ensamblaje profesional", "Gestión de cableado", "Pruebas de estabilidad"] },
+            { "servicio": "Instalación de SSD/NVMe + Clonación de S.O.", "precio": 60, "obs": "El precio no incluye el coste del SSD/NVMe", "incluye": ["Instalación física del disco", "Clonación exacta del sistema", "Optimización de arranque"], "quantifiable": true },
+            { "servicio": "Instalación de memoria RAM", "precio": 30, "obs": "Incluye test de estabilidad de memoria", "incluye": ["Instalación física", "Test de compatibilidad", "Verificación en sistema"], "quantifiable": true },
+            { "servicio": "Cambio de fuente de alimentación (PSU)", "precio": 50, "obs": "Incluye organización básica de cables", "incluye": ["Instalación de la nueva PSU", "Conexión de componentes", "Test de arranque"] },
+            { "servicio": "Limpieza interna de PC/Portátil", "precio": 60, "obs": "Previene sobrecalentamiento y fallos", "incluye": ["Desmontaje y limpieza de ventiladores", "Aplicación de aire comprimido", "Limpieza de contactos"], "quantifiable": true },
+            { "servicio": "Cambio de pasta térmica (CPU/GPU)", "precio": 50, "obs": "Pasta térmica de alta calidad incluida", "incluye": ["Limpieza de pasta antigua", "Aplicación de nueva pasta", "Test de temperaturas"] },
+            { "servicio": "Formateo de ordenador portátil + Drivers", "precio": 40, "obs": "Licencia no incluida. Backup de datos es un servicio aparte", "incluye": ["Instalación de S.O. desde cero", "Instalación de todos los drivers", "Paquete de software básico"], "quantifiable": true }
+        ],
+        "Software": [
+            { "servicio": "Eliminación de virus, malware y spyware", "precio": 65, "obs": "Análisis con múltiples herramientas de seguridad", "incluye": ["Análisis profundo del sistema", "Eliminación de amenazas", "Consejos de prevención"] },
+            { "servicio": "Optimización de sistema (PC lento)", "precio": 55, "obs": "Limpieza de archivos, optimización de inicio y sistema", "incluye": ["Limpieza de archivos temporales", "Optimización de programas de inicio", "Actualización de drivers"] },
+            { "servicio": "Recuperación de datos (borrado lógico)", "precio": 120, "obs": "Se aplica tasa de diagnóstico si no hay éxito", "incluye": ["Análisis del disco afectado", "Intento de recuperación de archivos", "Copia a medio externo"] },
+            { "servicio": "Instalación de Certificado Digital", "precio": 45, "obs": "Incluye configuración en el navegador y firma", "incluye": ["Instalación en el navegador", "Prueba en sede electrónica", "Copia de seguridad del certificado"], "quantifiable": true }
+        ],
+        "Redes": [
+            { "servicio": "Configuración de router / repetidor Wi‑Fi", "precio": 60, "obs": "Contraseña, red de invitados, optimización de canales", "incluye": ["Configuración de seguridad WPA3", "Creación de red de invitados", "Optimización de canales"] },
+            { "servicio": "Diagnóstico de problemas de conexión a Internet", "precio": 50, "obs": "Análisis de señal, interferencias, configuración IP", "incluye": ["Medición de velocidad y latencia", "Análisis de interferencias", "Revisión de configuración de red"] }
+        ],
+        "Ciberseguridad": [
+            { "servicio": "Análisis de seguridad básico (1 PC)", "precio": 80, "obs": "Revisión de vulnerabilidades, contraseñas, actualizaciones", "incluye": ["Escaneo de vulnerabilidades", "Revisión de software obsoleto", "Informe de recomendaciones"] },
+            { "servicio": "Configuración de 2FA (Doble Factor)", "precio": 45, "obs": "Hasta 3 servicios (Google, Microsoft, etc.)", "incluye": ["Configuración en 3 servicios", "Explicación de uso", "Códigos de recuperación"] },
+            { "servicio": "Auditoría de Seguridad para PYMES", "precio": 350, "obs": "Análisis de red, servidores y hasta 10 equipos", "incluye": ["Análisis de vulnerabilidades externo", "Revisión de políticas de backup", "Informe ejecutivo de riesgos"] },
+            { "servicio": "Formación a Empleados (Phishing)", "precio": 250, "obs": "Sesión de 2h para hasta 10 empleados", "incluye": ["Presentación sobre riesgos", "Ejemplos de ataques reales", "Simulacro de phishing (opcional)"] },
+            { "servicio": "Ethical Hacking / Pentesting Básico", "precio": 500, "obs": "Prueba de intrusión controlada en la red externa", "incluye": ["Escaneo de puertos abiertos", "Búsqueda de vulnerabilidades conocidas", "Informe técnico detallado"] }
+        ],
+        "Web": [
+            { "servicio": "Página Web básica (Landing Page)", "precio": 500, "obs": "Página única con las secciones principales y formulario", "incluye": ["Diseño responsive", "Formulario de contacto funcional", "Optimización de velocidad"] },
+            { "servicio": "Web corporativa (hasta 5 páginas)", "precio": 1200, "obs": "Diseño responsive, optimización SEO básica", "incluye": ["Hasta 5 páginas (Inicio, etc.)", "Blog autogestionable", "SEO técnico inicial"] },
+            { "servicio": "Tienda Online Avanzada (con Garantía)", "precio": 4500, "obs": "Garantía de 3 meses y soporte total.", "incluye": ["Configuración de pasarelas de pago (Stripe/PayPal)", "Soporte técnico total (3 meses)", "Optimización para la conversión de ventas"] },
+            { "servicio": "Mantenimiento web mensual", "precio": 250, "obs": "Incluye banco de horas y acuerdo de nivel de servicio (SLA)", "incluye": ["Actualizaciones de seguridad", "Copias de seguridad semanales", "Soporte técnico prioritario"] }
+        ]
+    };
+    
+    // --- Funciones del Sitio Oliveira Tech ---
+    function setFooterYear() {
+      const yearElement = document.getElementById('year');
+      if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+      }
+    }
+
+    function handlePreloader() {
+      const preloader = document.getElementById('preloader');
+      if (preloader) {
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+             preloader.classList.add('hidden');
+          }, 3000);
+        });
+      }
+    }
+
+    function animateCounters() {
+        const counters = document.querySelectorAll('.counter');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const goal = parseInt(counter.getAttribute('data-goal'));
+                    let count = 0;
+                    const duration = 2000; // 2 segundos
+                    const stepTime = Math.abs(Math.floor(duration / goal));
+
+                    const timer = setInterval(() => {
+                        count++;
+                        counter.textContent = count;
+                        if (count === goal) {
+                            clearInterval(timer);
+                        }
+                    }, stepTime);
+                    observer.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => {
+            observer.observe(counter);
+        });
+    }
+
+    function setupScrollReveal() {
+      const revealElements = document.querySelectorAll('.reveal');
+      if (revealElements.length === 0) return;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealElements.forEach(el => observer.observe(el));
+    }
+
+    function handleContactForm() {
+      const form = document.getElementById('contact-form');
+      if (!form) return;
+      async function handleSubmit(event) {
+        event.preventDefault();
+        const status = document.getElementById('form-status');
+        const data = new FormData(event.target);
+        try {
+          const response = await fetch(event.target.action, {
+            method: form.method,
+            body: data,
+            headers: { 'Accept': 'application/json' }
+          });
+          if (response.ok) {
+            status.textContent = "¡Gracias por tu mensaje! Te contactaremos en breve.";
+            status.className = 'form-status success';
+            form.reset();
+          } else {
+            const responseData = await response.json();
+            if (Object.hasOwn(responseData, 'errors')) {
+              status.textContent = responseData["errors"].map(error => error["message"]).join(", ");
+            } else {
+              status.textContent = "Oops! Hubo un problema al enviar el formulario.";
+            }
+            status.className = 'form-status error';
+          }
+        } catch (error) {
+          status.textContent = "Oops! Hubo un problema al enviar el formulario.";
+          status.className = 'form-status error';
+        }
+      }
+      form.addEventListener("submit", handleSubmit);
+    }
+    
+    function simpleMarkdownToHtml(text) {
+        // Extracts category and service for auto-selection
+        const serviceRegex = /Servicio Recomendado: \*\*(.*?)\*\* en la categoría \*\*(.*?)\*\*/;
+        const match = text.match(serviceRegex);
+        if (match) {
+            const serviceName = match[1].trim();
+            const categoryName = match[2].trim();
+            // Find and select the service in the calculator
+            const categoryEl = document.getElementById('service-category');
+            const serviceEl = document.getElementById('service-type');
+            if (categoryEl.value !== categoryName) {
+                categoryEl.value = categoryName;
+                categoryEl.dispatchEvent(new Event('change'));
+            }
+            // Find the specific service by text
+            const options = Array.from(serviceEl.options);
+            const optionToSelect = options.find(opt => opt.text.includes(serviceName));
+            if (optionToSelect) {
+                serviceEl.value = optionToSelect.value;
+                serviceEl.dispatchEvent(new Event('change'));
+            }
+        }
+
+        return text
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*(.*?)\*/g, '<em>$1</em>')
+            .replace(/^- (.*?)(\n|$)/gm, '<li>$1</li>')
+            .replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>');
+    }
+
+    function handleGeminiDiagnosis() {
+        const analizarBtn = document.getElementById('analizar-btn');
+        const problemaTextarea = document.getElementById('problema-descripcion');
+        const resultadoDiv = document.getElementById('diagnostico-resultado');
+        if (!analizarBtn) return;
+
+        analizarBtn.addEventListener('click', async () => {
+            const userProblem = problemaTextarea.value;
+            if (userProblem.trim().length < 10) {
+                resultadoDiv.style.display = 'block';
+                resultadoDiv.innerHTML = '<p>Por favor, describe tu problema con un poco más de detalle.</p>';
+                return;
+            }
+
+            analizarBtn.disabled = true;
+            analizarBtn.innerHTML = '<span class="loader"></span> Analizando...';
+            resultadoDiv.style.display = 'block';
+            resultadoDiv.innerHTML = '<p>Consultando a nuestro experto...</p>';
+
+            const systemPrompt = `Eres un técnico informático experto y consultor para "Oliveira Tech". Analiza el problema del usuario y recomienda el servicio más adecuado de la lista. Tu respuesta DEBE incluir una línea con el formato exacto: "Servicio Recomendado: **NOMBRE DEL SERVICIO** en la categoría **NOMBRE DE LA CATEGORIA**".
+1.  Haz un breve diagnóstico del problema.
+2.  Incluye la línea "Servicio Recomendado" como se ha especificado.
+3.  Explica brevemente por qué es la mejor opción.
+4.  Formatea tu respuesta usando Markdown simple. No uses encabezados.
+Lista de servicios: ${JSON.stringify(servicesData)}`;
+
+            const userQuery = userProblem;
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: userQuery }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Error de la API: ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    resultadoDiv.innerHTML = simpleMarkdownToHtml(text);
+                } else {
+                    throw new Error("Respuesta no válida de la API.");
+                }
+
+            } catch (error) {
+                console.error("Error en la llamada a Gemini:", error);
+                resultadoDiv.innerHTML = '<p>Lo sentimos, ha ocurrido un error al analizar tu problema. Por favor, intenta de nuevo o contáctanos directamente.</p>';
+            } finally {
+                analizarBtn.disabled = false;
+                analizarBtn.innerHTML = '✨ Analizar Problema';
+            }
+        });
+    }
+
+    function handlePriceCalculator() {
+        const calculator = document.getElementById('price-calculator');
+        if (!calculator) return;
+
+        const serviceCategoryEl = document.getElementById('service-category');
+        const serviceTypeEl = document.getElementById('service-type');
+        const priceResultEl = document.getElementById('price-result');
+        const priceLabelEl = document.getElementById('price-label');
+        const serviceNotesEl = document.getElementById('service-notes');
+        const serviceIncludesEl = document.getElementById('service-includes');
+        const discountNoticeEl = document.getElementById('discount-notice');
+        const quantityGroup = document.getElementById('quantity-group');
+        const quantityInput = document.getElementById('service-quantity');
+        const solicitarBtn = document.getElementById('solicitar-btn');
+        const mensajeContactoTextarea = document.getElementById('mensaje-contacto');
+
+
+        const now = new Date();
+        const promoEndDate = new Date('2026-01-01');
+        const isPromoActive = now < promoEndDate;
+
+        if (isPromoActive) {
+            discountNoticeEl.textContent = '🔥 25% de descuento. ¡Oferta válida hasta Diciembre!';
+            discountNoticeEl.style.display = 'block';
+        }
+        
+        solicitarBtn.addEventListener('click', (e) => {
+            const category = serviceCategoryEl.options[serviceCategoryEl.selectedIndex].text;
+            const service = serviceTypeEl.options[serviceTypeEl.selectedIndex].text;
+            const quantity = quantityInput.value;
+            const serviceData = servicesData[category][serviceTypeEl.value];
+            const price = priceResultEl.textContent;
+
+            let message = `Hola,\n\nEstoy interesado/a en solicitar un presupuesto formal para el siguiente servicio:\n`;
+            message += `\n- Categoría: ${category}`;
+            message += `\n- Servicio: ${service}`;
+            if(serviceData.quantifiable) {
+                 message += `\n- Cantidad: ${quantity}`;
+            }
+            message += `\n- Precio Estimado: ${price}\n`;
+            message += `\nPor favor, contactadme para más detalles.\n\nGracias.`;
+
+            mensajeContactoTextarea.value = message;
+        });
+
+        function populateCategories() {
+            const contactSelect = document.getElementById('service_type_contact');
+            Object.keys(servicesData).forEach(category => {
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category;
+                serviceCategoryEl.appendChild(option);
+
+                const contactOption = option.cloneNode(true);
+                contactSelect.appendChild(contactOption);
+            });
+        }
+
+        function updateServices() {
+            const category = serviceCategoryEl.value;
+            serviceTypeEl.innerHTML = ''; // Clear existing options
+            servicesData[category].forEach((service, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = service.servicio;
+                serviceTypeEl.appendChild(option);
+            });
+            quantityInput.value = 1;
+            updatePrice();
+        }
+
+        function updatePrice() {
+            const category = serviceCategoryEl.value;
+            const serviceIndex = serviceTypeEl.value;
+            const service = servicesData[category][serviceIndex];
+            const quantity = parseInt(quantityInput.value) || 1;
+
+            if(service && service.quantifiable) {
+                quantityGroup.style.display = 'block';
+            } else {
+                quantityGroup.style.display = 'none';
+            }
+
+            if (service) {
+                const originalPrice = service.precio * quantity;
+                if(isPromoActive) {
+                    const discountedPrice = Math.round(originalPrice * 0.75);
+                    priceResultEl.innerHTML = `<span class="old-price">€${originalPrice}</span><span class="new-price">€${discountedPrice}</span>`;
+                } else {
+                    priceResultEl.innerHTML = `€${originalPrice}`;
+                }
+
+                serviceNotesEl.textContent = service.obs || 'IVA no incluido';
+                
+                serviceIncludesEl.innerHTML = '';
+                if(service.incluye && service.incluye.length > 0) {
+                    service.incluye.forEach(item => {
+                        const li = document.createElement('li');
+                        li.textContent = item;
+                        serviceIncludesEl.appendChild(li);
+                    });
+                }
+
+                if (service.servicio.toLowerCase().includes('hora')) {
+                     priceLabelEl.textContent = 'Precio por hora';
+                } else {
+                     priceLabelEl.textContent = 'Precio orientativo';
+                }
+            }
+        }
+
+        serviceCategoryEl.addEventListener('change', updateServices);
+        serviceTypeEl.addEventListener('change', updatePrice);
+        quantityInput.addEventListener('input', updatePrice);
+        
+        populateCategories();
+        updateServices();
+    }
+
+    function setupMobileMenu() {
+        const toggleBtn = document.getElementById('mobile-menu-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        if (toggleBtn && mobileNav) {
+            toggleBtn.addEventListener('click', () => {
+                mobileNav.classList.toggle('is-open');
+                document.body.classList.toggle('mobile-nav-open');
+            });
+            mobileNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNav.classList.remove('is-open');
+                    document.body.classList.remove('mobile-nav-open');
+                });
+            });
+        }
+    }
+
+    // --- Inicialización ---
+    document.addEventListener('DOMContentLoaded', () => {
+      setFooterYear();
+      handlePreloader();
+      setupScrollReveal();
+      handleContactForm();
+      handlePriceCalculator();
+      handleGeminiDiagnosis();
+      animateCounters();
+      setupMobileMenu();
+    });
+  </script>
+
+<!-- HOTFIX MÓVEL JS (idempotente) -->
+<script id="hotfix-mobile-olivtech-js">
+(function(){
+  // Preloader sempre some
+  window.addEventListener('load', function(){
+    var pre = document.getElementById('preloader');
+    if(pre){ setTimeout(function(){ pre.classList.add('hidden'); }, 200); }
+  });
+
+  // Menu mobile toggle (se existir)
+  var btn = document.getElementById('mobile-menu-toggle');
+  var nav = document.getElementById('mobile-nav');
+  if(btn && nav){
+    var toggle = function(){
+      nav.classList.toggle('is-open');
+      document.body.classList.toggle('mobile-nav-open');
+    };
+    if(!btn.dataset.hotfixBound){
+      btn.addEventListener('click', toggle);
+      btn.dataset.hotfixBound = '1';
+    }
+    nav.querySelectorAll('a').forEach(function(a){
+      if(!a.dataset.hotfixBound){
+        a.addEventListener('click', function(){
+          nav.classList.remove('is-open');
+          document.body.classList.remove('mobile-nav-open');
+        });
+        a.dataset.hotfixBound = '1';
+      }
+    });
+  }
+
+  // Compensa header sticky ao trocar hash
+  function offsetScroll(){
+    var root = document.documentElement;
+    var h = parseInt(getComputedStyle(root).getPropertyValue('--header-h')) || 64;
+    window.scrollTo({ top: window.scrollY - h, behavior: 'auto' });
+  }
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if(!window._hotfixHashBound){
+    window.addEventListener('hashchange', function(){ setTimeout(offsetScroll, 0); });
+    window._hotfixHashBound = true;
+  }
+})();
+</script>
+
+</body>
+</html>
+
